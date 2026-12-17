@@ -1,0 +1,104 @@
+# ThoraxLens-AI — single source of truth for paths, classes and hyper-parameters.
+# Nothing below is hardcoded in the Python code.
+
+classes:
+  - Atelectasis
+  - Cardiomegaly
+  - Effusion
+  - Infiltration
+  - Mass
+  - Nodule
+  - Pneumonia
+  - Pneumothorax
+  - Consolidation
+  - Edema
+  - Emphysema
+  - Fibrosis
+  - Pleural_Thickening
+  - Hernia
+
+# Highlighted first in the UI: the findings with highest emergency-triage impact.
+priority_classes:
+  - Pneumothorax
+  - Pneumonia
+  - Effusion
+  - Edema
+  - Consolidation
+  - Mass
+
+data:
+  root: data/nih                      # local copy of NIH ChestX-ray14 (training normally runs on Kaggle)
+  csv: Data_Entry_2017.csv
+  train_val_list: train_val_list.txt  # official NIH lists (relative to root)
+  test_list: test_list.txt
+  sample_dir: data/sample
+  # Fraction of the official train_val *patients* held out as validation.
+  # Official split: ~77% train_val / ~23% test, so 0.12 ≈ 68% / 9% / 23% of the images.
+  val_fraction: 0.12
+  # Used only when official lists are unavailable: grouped 80/10/10 by Patient ID.
+  fallback_fractions: [0.8, 0.1, 0.1]
+  seed: 42
+
+model:
+  backbone: densenet121               # densenet121 | convnext_tiny
+  pretrained: true                    # ImageNet weights (training only; inference loads the checkpoint)
+  dropout: 0.3                        # also drives Monte-Carlo Dropout at inference
+  # Layer whose activations feed Grad-CAM++ (resolved with get_submodule on the backbone).
+  cam_layers:
+    densenet121: features.denseblock4   # 10x10 map at 320px; denseblock3 gave spiky maps with no usable boxes
+    convnext_tiny: features.7
+
+preprocess:
+  img_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  clahe:
+    enabled: false                    # optional at inference, switchable in the UI
+    clip_limit: 2.0
+    tile_grid: 8
+
+augment:
+  rotation_deg: 7.0
+  translate_frac: 0.05
+  scale_range: 0.05
+  brightness: 0.15
+  contrast: 0.15
+  hflip: false                        # off by default: flipping moves the heart to the wrong side
+
+train:
+  epochs: 10
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 1
+  patience: 4                         # early stopping on validation macro-AUC
+  amp: true
+  num_workers: 4
+  pin_memory: true
+  pos_weight_max: 30.0                # clip for rare classes (Hernia ≈ 0.2% prevalence)
+  ema_decay: 0.999                    # exponential moving average of weights (0 disables)
+  grad_clip: 1.0
+
+explain:
+  cam_threshold: 0.65                 # heat-map level above which a region becomes a bounding box
+  min_area_frac: 0.01                 # ignore blobs smaller than this fraction of the image
+  max_boxes: 3
+  overlay_alpha: 0.45
+  # Localisation measured on NIH's 984 annotated boxes (reports/localization.json, README):
+  localization_validated: [Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Pneumonia]
+  localization_unreliable: [Nodule, Pneumothorax]   # pointing-game at / near the null baseline
+
+inference:
+  mc_samples: 20                      # Monte-Carlo Dropout passes
+  default_threshold: 0.5              # used when the checkpoint carries no per-class Youden thresholds
+  risk_medium_ratio: 0.5              # medium risk when prob >= ratio * class threshold
+  min_cam_prob: 0.0                   # compute CAM for any class selected by the user
+  # Default per-class operating point (fitted on validation, stored in the checkpoint):
+  #   youden = max sensitivity+specificity (many false alarms) | f1 = max F1 | spec90 = 90% specificity
+  operating_point: spec90
+
+paths:
+  model: models/ensemble.json         # single .pt checkpoint or ensemble spec (see thoraxlens.ensemble)
+  reports: reports
+  metrics: reports/metrics.json
+  roc_png: reports/roc_curves.png

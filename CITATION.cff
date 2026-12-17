@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Research and educational use only; not a medical device."
+title: "ThoraxLens-AI: multi-label chest X-ray pathology detection with Grad-CAM++ localisation"
+type: software
+authors:
+  - family-names: "Moreno Arribas"
+    given-names: "Alvaro"
+repository-code: "https://github.com/alvamo14/ThoraxLens-AI"
+license: MIT
+keywords:
+  - chest X-ray
+  - ChestX-ray14
+  - multi-label classification
+  - Grad-CAM++
+  - deep ensembles
+references:
+  - type: conference-paper
+    title: "ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases"
+    authors:
+      - {family-names: Wang, given-names: Xiaosong}
+      - {family-names: Peng, given-names: Yifan}
+      - {family-names: Lu, given-names: Le}
+      - {family-names: Lu, given-names: Zhiyong}
+      - {family-names: Bagheri, given-names: Mohammadhadi}
+      - {family-names: Summers, given-names: Ronald M.}
+    collection-title: "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2017
+    pages: "3462-3471"

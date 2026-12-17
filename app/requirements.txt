@@ -1,0 +1,3 @@
+# Streamlit Community Cloud looks for requirements.txt next to the entrypoint.
+# The single source of truth lives one level up.
+-r ../requirements-streamlit.txt

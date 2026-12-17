@@ -1,0 +1,77 @@
+image,finding_labels,patient_id,group
+00019765_005.png,No Finding,19765,healthy
+00001836_109.png,No Finding,1836,healthy
+00028123_001.png,No Finding,28123,healthy
+00003028_076.png,Pneumothorax,3028,Pneumothorax
+00020845_002.png,Pneumonia,20845,Pneumonia
+00020113_027.png,Effusion,20113,Effusion
+00013670_136.png,Edema,13670,Edema
+00013670_077.png,Consolidation,13670,Consolidation
+00025368_002.png,Mass,25368,Mass
+00001373_012.png,Cardiomegaly,1373,Cardiomegaly
+00019766_007.png,Atelectasis,19766,Atelectasis
+00006304_005.png,Infiltration,6304,Infiltration
+00003973_000.png,Nodule,3973,Nodule
+00015646_000.png,Emphysema,15646,Emphysema
+00025210_001.png,Fibrosis,25210,Fibrosis
+00012141_005.png,No Finding,12141,healthy
+00016818_000.png,No Finding,16818,healthy
+00013911_013.png,No Finding,13911,healthy
+00007914_002.png,No Finding,7914,healthy
+00022993_004.png,No Finding,22993,healthy
+00025664_009.png,Atelectasis,25664,Atelectasis
+00016191_017.png,Atelectasis,16191,Atelectasis
+00000181_040.png,Atelectasis,181,Atelectasis
+00015799_021.png,Atelectasis,15799,Atelectasis
+00014022_084.png,Cardiomegaly,14022,Cardiomegaly
+00014706_029.png,Cardiomegaly,14706,Cardiomegaly
+00011322_007.png,Cardiomegaly,11322,Cardiomegaly
+00005066_065.png,Cardiomegaly,5066,Cardiomegaly
+00001437_012.png,Effusion,1437,Effusion
+00022098_011.png,Effusion,22098,Effusion
+00026538_004.png,Effusion,26538,Effusion
+00027028_017.png,Effusion,27028,Effusion
+00018840_018.png,Infiltration,18840,Infiltration
+00022215_004.png,Infiltration,22215,Infiltration
+00014398_013.png,Infiltration,14398,Infiltration
+00020438_016.png,Infiltration,20438,Infiltration
+00014731_020.png,Mass,14731,Mass
+00009290_000.png,Mass,9290,Mass
+00026261_000.png,Mass,26261,Mass
+00010447_008.png,Mass,10447,Mass
+00020393_002.png,Nodule,20393,Nodule
+00004943_002.png,Nodule,4943,Nodule
+00012048_006.png,Nodule,12048,Nodule
+00009551_018.png,Nodule,9551,Nodule
+00003064_026.png,Pneumonia,3064,Pneumonia
+00016705_004.png,Pneumonia,16705,Pneumonia
+00019275_001.png,Pneumonia,19275,Pneumonia
+00020482_029.png,Pneumonia,20482,Pneumonia
+00017138_089.png,Pneumothorax,17138,Pneumothorax
+00019124_042.png,Pneumothorax,19124,Pneumothorax
+00017972_020.png,Pneumothorax,17972,Pneumothorax
+00027697_008.png,Pneumothorax,27697,Pneumothorax
+00013285_017.png,Consolidation,13285,Consolidation
+00002300_006.png,Consolidation,2300,Consolidation
+00011237_041.png,Consolidation,11237,Consolidation
+00020945_019.png,Consolidation,20945,Consolidation
+00019208_003.png,Edema,19208,Edema
+00013625_056.png,Edema,13625,Edema
+00015605_044.png,Edema,15605,Edema
+00017081_000.png,Edema,17081,Edema
+00013089_000.png,Emphysema,13089,Emphysema
+00008648_003.png,Emphysema,8648,Emphysema
+00006378_004.png,Emphysema,6378,Emphysema
+00015530_061.png,Emphysema,15530,Emphysema
+00011953_000.png,Fibrosis,11953,Fibrosis
+00014058_014.png,Fibrosis,14058,Fibrosis
+00007894_006.png,Fibrosis,7894,Fibrosis
+00013192_005.png,Fibrosis,13192,Fibrosis
+00019373_021.png,Pleural_Thickening,19373,Pleural_Thickening
+00020791_001.png,Pleural_Thickening,20791,Pleural_Thickening
+00008626_003.png,Pleural_Thickening,8626,Pleural_Thickening
+00020429_000.png,Pleural_Thickening,20429,Pleural_Thickening
+00029188_001.png,Hernia,29188,Hernia
+00018347_000.png,Hernia,18347,Hernia
+00000003_002.png,Hernia,3,Hernia
+00021463_009.png,Hernia,21463,Hernia

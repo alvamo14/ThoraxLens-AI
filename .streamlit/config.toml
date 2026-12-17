@@ -1,0 +1,16 @@
+# Applied locally and on Streamlit Community Cloud (1 GB RAM limit: keep the server lean).
+[server]
+headless = true
+fileWatcherType = "none"        # no source watcher: saves memory and avoids spurious reloads
+maxUploadSize = 50              # MB; a DICOM chest radiograph is typically 10-30 MB
+
+[browser]
+gatherUsageStats = false        # no telemetry from a tool that may be shown with medical images
+
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#f2f5f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+font = "sans serif"

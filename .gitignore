@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.playwright-mcp/
+.idea/
+.vscode/
+.DS_Store
+
+# Datasets (NIH ChestX-ray14 is ~45 GB: never commit it)
+data/*
+!data/sample/
+!data/sample/**
+*.dcm.bak
+
+# Weights & artifacts: ignore everything except the deployable model
+models/*
+!models/.gitkeep
+!models/*.pt
+!models/ensemble.json
+*.pth
+*.ckpt
+reports/*
+!reports/.gitkeep
+!reports/metrics.json
+!reports/roc_curves.png
+!reports/logits.npz
+!reports/candidates/
+!reports/model_selection.json
+!reports/localization.json
+
+# Logs / env
+*.log
+.env

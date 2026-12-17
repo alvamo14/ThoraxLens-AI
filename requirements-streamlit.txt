@@ -1,0 +1,13 @@
+# Ultra-light runtime for Streamlit Community Cloud (1 GB RAM): CPU-only PyTorch, no training deps.
+# Ranges (not exact pins) on purpose: Streamlit Cloud defaults to a recent Python (3.14 at the time of
+# writing) and torch 2.5.x has no wheels for it. Tested with Python 3.14 + torch 2.9.1+cpu and Python 3.12.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5.1,<2.10
+torchvision>=0.20.1,<0.25
+numpy>=1.24
+pandas>=2.0
+pillow>=10.0
+opencv-python-headless>=4.8
+pydicom>=2.4
+pyyaml>=6.0
+streamlit>=1.50
