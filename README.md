@@ -13,7 +13,10 @@ con <b>Grad-CAM++</b> en PyTorch puro, localización por <i>bounding boxes</i> y
   <img alt="Lint" src="https://img.shields.io/badge/lint-ruff-261230">
   <a href="https://github.com/alvamo14/ThoraxLens-AI/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/alvamo14/ThoraxLens-AI/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+  <a href="https://thoraxlens-ai.streamlit.app/"><img alt="Demo" src="https://img.shields.io/badge/demo-en%20vivo-ff4b4b?logo=streamlit&logoColor=white"></a>
 </p>
+
+<p align="center"><b><a href="https://thoraxlens-ai.streamlit.app/">Probar la demo en vivo →</a></b> (la primera carga puede tardar unos segundos si la app estaba dormida)</p>
 
 > ⚠️ **Aviso médico.** Proyecto de investigación y educativo. No es un producto sanitario, no está validado clínicamente y no debe usarse para diagnosticar ni decidir sobre pacientes.
 
